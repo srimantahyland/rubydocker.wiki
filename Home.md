@@ -18,6 +18,7 @@ SECURITY WARNING: You are building a Docker image from Windows against a non-Win
 For the time being I could ignore it. I mean I want to just write code if there is a thing that probably needs to be more secure I will revisit (Thanks for the warning though guys!).
 How do we start? Well we need docker installed and running. I use VSCode for editing.
 I create a directory and inside that directory I open the editor. Then I create the basic Dockerfile:
+
 FROM ruby:2.5
 WORKDIR /usr/src/app
 RUN apt-get update -yqq
@@ -31,11 +32,17 @@ RUN git config - global user.name "My name" && \
 
 # COPY . .
 # CMD ["/your-daemon-or-script.rb"]
+
+
 Then I create the first image which I will use to generate a basic rails app. I open the VSCode terminal which will show the PowerShell and type:
+
 docker build -t my-rails-app .
+
 Then I want to run and login into that new container. I will use the same command from here on to login to it.
+
 docker run -v ${PWD}:/usr/src/app -it -p 3001:3000 my-rails-app bash
 Now running the following will prepare the ground:
+
 git init
 bundle init
 And then un-comment the gem “rails” line in Gemfile and save. Continuing by running:
