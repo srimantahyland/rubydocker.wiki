@@ -21,22 +21,19 @@ For the time being I could ignore it. I mean I want to just write code if there 
 How do we start? Well we need docker installed and running. I use VSCode for editing.
 I create a directory and inside that directory I open the editor. Then I create the basic Dockerfile:
 
-> FROM ruby:2.5
-> WORKDIR /usr/src/app
+FROM ruby:2.5
+WORKDIR /usr/src/app
+RUN apt-get update -yqq
+RUN apt-get install -yqq - no-install-recommends nodejs
+RUN git config - global user.name "My name" && \
+     git config - global user.email user@example.com
+# throw errors if Gemfile has been modified since Gemfile.lock
+# RUN bundle config - global frozen 1
+# COPY Gemfile Gemfile.lock ./
+# RUN bundle install
 
-> RUN apt-get update -yqq
-
-> RUN apt-get install -yqq - no-install-recommends nodejs
-
-> RUN git config - global user.name "My name" && \
->     git config - global user.email user@example.com
-> # throw errors if Gemfile has been modified since Gemfile.lock
-> # RUN bundle config - global frozen 1
-> # COPY Gemfile Gemfile.lock ./
-> # RUN bundle install
-
-> # COPY . .
-> # CMD ["/your-daemon-or-script.rb"]
+# COPY . .
+# CMD ["/your-daemon-or-script.rb"]
 
 
 Then I create the first image which I will use to generate a basic rails app. I open the VSCode terminal which will show the PowerShell and type:
