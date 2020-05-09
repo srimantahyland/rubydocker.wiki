@@ -1,5 +1,8 @@
 Welcome to the rubydocker wiki!
 
+Docker Useful Commands
+ docker login
+
 https://medium.com/@tehn00b/developing-ruby-on-rails-in-docker-under-windows-99962999dd02
 
 Developing Ruby on Rails in docker under Windows
